@@ -347,6 +347,7 @@ class MediaServerModule(
             lockFields = config.lockFields,
             seriesPeopleFromBooks = config.seriesPeopleFromBooks,
             updateCredits = config.updateCredits,
+            updateExternalIds = config.updateExternalIds,
         )
     }
 

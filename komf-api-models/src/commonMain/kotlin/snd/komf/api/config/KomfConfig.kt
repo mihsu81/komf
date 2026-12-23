@@ -52,6 +52,7 @@ data class MetadataProcessingConfigDto(
     val lockFields: Boolean,
     val seriesPeopleFromBooks: Boolean,
     val updateCredits: Boolean,
+    val updateExternalIds: Boolean,
 
     val updateModes: List<KomfUpdateMode>,
     val postProcessing: MetadataPostProcessingConfigDto

@@ -5,6 +5,7 @@ import kotlinx.datetime.atTime
 import snd.komf.mediaserver.MediaServerClient
 import snd.komf.mediaserver.kavita.model.KavitaAgeRating
 import snd.komf.mediaserver.kavita.model.KavitaAgeRating.UNKNOWN
+import kotlinx.serialization.json.JsonPrimitive
 import snd.komf.mediaserver.kavita.model.KavitaAuthor
 import snd.komf.mediaserver.kavita.model.KavitaChapter
 import snd.komf.mediaserver.kavita.model.KavitaGenre
@@ -38,6 +39,7 @@ import snd.komf.mediaserver.model.MediaServerSeriesThumbnail
 import snd.komf.mediaserver.model.MediaServerThumbnailId
 import snd.komf.mediaserver.model.Page
 import snd.komf.model.AuthorRole
+import snd.komf.providers.CoreProviders
 import snd.komf.model.Image
 import snd.komf.model.SeriesStatus
 import snd.komf.model.WebLink
@@ -115,7 +117,8 @@ class KavitaMediaServerClientAdapter(private val kavitaClient: KavitaClient) : M
         metadata: MediaServerSeriesMetadataUpdate
     ) {
         val localizedName = metadata.alternativeTitles?.find { it.language != null }
-        if (metadata.titleSort != null || localizedName != null) {
+        val comicVineId = metadata.externalIds[CoreProviders.COMIC_VINE.name]
+        if (metadata.titleSort != null || localizedName != null || comicVineId != null) {
             val series = kavitaClient.getSeries(seriesId.toKavitaSeriesId())
             if (metadata.lockFields && (series.sortNameLocked || series.localizedNameLocked)) {
                 kavitaClient.updateSeries(series.toKavitaTitleUnlockRequest())
@@ -125,7 +128,7 @@ class KavitaMediaServerClientAdapter(private val kavitaClient: KavitaClient) : M
                     metadata.titleSort?.name,
                     localizedName?.name,
                     metadata.lockFields
-                )
+                ).let { if (comicVineId != null) it.copy(comicVineId = JsonPrimitive(comicVineId)) else it }
             )
         }
 
@@ -621,7 +624,7 @@ private fun MediaServerBookMetadataUpdate.toKavitaChapterMetadataUpdate(currentC
         malId = currentChapter.malId,
         hardcoverId = currentChapter.hardcoverId,
         metronId = currentChapter.metronId,
-        comicVineId = currentChapter.comicVineId,
+        comicVineId = externalIds[CoreProviders.COMIC_VINE.name]?.let { JsonPrimitive(it) } ?: currentChapter.comicVineId,
         mangaBakaId = currentChapter.mangaBakaId,
         cbrId = currentChapter.cbrId,
     )

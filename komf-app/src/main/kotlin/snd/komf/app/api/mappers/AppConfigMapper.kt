@@ -109,6 +109,7 @@ class AppConfigMapper {
             lockFields = config.lockFields,
             seriesPeopleFromBooks = config.seriesPeopleFromBooks,
             updateCredits = config.updateCredits,
+            updateExternalIds = config.updateExternalIds,
             updateModes = config.updateModes.map { it.fromUpdateMode() },
             postProcessing = toDto(config.postProcessing),
         )

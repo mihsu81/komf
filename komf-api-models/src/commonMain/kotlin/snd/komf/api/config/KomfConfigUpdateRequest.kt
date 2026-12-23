@@ -55,6 +55,7 @@ data class MetadataProcessingConfigUpdateRequest(
     val lockFields: PatchValue<Boolean> = PatchValue.Unset,
     val seriesPeopleFromBooks: PatchValue<Boolean> = PatchValue.Unset,
     val updateCredits: PatchValue<Boolean> = PatchValue.Unset,
+    val updateExternalIds: PatchValue<Boolean> = PatchValue.Unset,
     val updateModes: PatchValue<Collection<KomfUpdateMode>> = PatchValue.Unset,
     val overrideComicInfo: PatchValue<Boolean> = PatchValue.Unset,
 

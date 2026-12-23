@@ -41,6 +41,7 @@ class MetadataMapper {
                 characters = bookMetadata?.characters?.toList()?.ifEmpty { null },
                 teams = bookMetadata?.teams?.toList()?.ifEmpty { null },
                 locations = bookMetadata?.locations?.toList()?.ifEmpty { null },
+                externalIds = bookMetadata?.externalIds.orEmpty(),
                 publishers = seriesMetadata
                     ?.let { listOfNotNull(it.publisher?.name) + it.alternativePublishers.map { p -> p.name } }
                     ?.distinct()?.ifEmpty { null },
@@ -83,6 +84,7 @@ class MetadataMapper {
                 characters = patch.characters.toList().ifEmpty { null },
                 teams = patch.teams.toList().ifEmpty { null },
                 locations = patch.locations.toList().ifEmpty { null },
+                externalIds = patch.externalIds,
                 totalBookCount = getIfNotLockedOrEmpty(patch.totalBookCount, totalBookCountLock),
                 authors = getIfNotLockedOrEmpty(authors, authorsLock),
                 releaseYear = getIfNotLockedOrEmpty(patch.releaseDate?.year, releaseYearLock),

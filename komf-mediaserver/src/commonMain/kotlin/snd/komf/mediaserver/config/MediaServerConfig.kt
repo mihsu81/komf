@@ -57,6 +57,8 @@ data class MetadataProcessingConfig(
     val seriesPeopleFromBooks: Boolean = true,
     // write the characters, teams, locations and objects of the provider to the books
     val updateCredits: Boolean = true,
+    // Kavita only: write the ids of the series and books at the provider (ComicVine) to the external id fields
+    val updateExternalIds: Boolean = false,
     val updateModes: List<UpdateMode> = listOf(API),
     val overrideComicInfo: Boolean = false,
 

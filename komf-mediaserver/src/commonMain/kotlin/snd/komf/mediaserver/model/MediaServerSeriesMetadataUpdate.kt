@@ -44,4 +44,7 @@ data class MediaServerSeriesMetadataUpdate(
 
     // lock the fields that are updated (when the media server supports it)
     val lockFields: Boolean = false,
+
+    // id of the series at the provider, by provider name (for example COMIC_VINE)
+    val externalIds: Map<String, String> = emptyMap(),
 )

@@ -382,6 +382,7 @@ class AppConfigUpdateMapper {
             lockFields = patch.lockFields.getOrNull() ?: config.lockFields,
             seriesPeopleFromBooks = patch.seriesPeopleFromBooks.getOrNull() ?: config.seriesPeopleFromBooks,
             updateCredits = patch.updateCredits.getOrNull() ?: config.updateCredits,
+            updateExternalIds = patch.updateExternalIds.getOrNull() ?: config.updateExternalIds,
             updateModes = patch.updateModes.getOrNull()?.map { it.toUpdateMode() } ?: config.updateModes,
             postProcessing = patch.postProcessing.getOrNull()
                 ?.let { metadataPostProcessingConfig(config.postProcessing, it) }

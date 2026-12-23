@@ -40,6 +40,7 @@ class MetadataUpdater(
     lockFields: Boolean,
     private val seriesPeopleFromBooks: Boolean,
     private val updateCredits: Boolean,
+    private val updateExternalIds: Boolean,
 ) {
     // komf locks the fields it updates, so the locks of an earlier run must not stop the next update
     private val lockUpdatedFields = lockFields && mediaServerClient.supportsFieldLocks
@@ -47,14 +48,15 @@ class MetadataUpdater(
     private val natSortComparator: Comparator<String> = caseInsensitiveNatSortComparator()
 
     suspend fun updateMetadata(series: MediaServerSeries, metadata: SeriesAndBookMetadata) {
-        val processedMetadata = postProcessor.process(metadata)
+        val sourceMetadata = if (updateExternalIds) metadata else metadata.withoutExternalIds()
+        val processedMetadata = postProcessor.process(sourceMetadata)
         val seriesMetadata = processedMetadata.seriesMetadata.let {
             if (seriesPeopleFromBooks && mediaServerClient.needsSeriesPeopleFromBooks) it.withBookMetadata(processedMetadata.bookMetadata) else it
         }
         updateSeriesMetadata(series, seriesMetadata)
         // the series gets the credits of the books through seriesPeopleFromBooks, the books only with updateCredits
         val booksMetadata = if (updateCredits) processedMetadata else processedMetadata.withoutBookCredits()
-        updateBookMetadata(unprocessedMetadata = metadata, processedMetadata = booksMetadata)
+        updateBookMetadata(unprocessedMetadata = sourceMetadata, processedMetadata = booksMetadata)
 
         if (updateModes.any { it in requireMetadataRefresh })
             mediaServerClient.refreshMetadata(series.libraryId, series.id)
@@ -70,6 +72,12 @@ class MetadataUpdater(
     private fun MediaServerBookMetadata.withoutLocks() = copy(
         titleLock = false, summaryLock = false, numberLock = false, numberSortLock = false,
         releaseDateLock = false, authorsLock = false, tagsLock = false, isbnLock = false, linksLock = false,
+    )
+
+    // the ids at the provider are only written with the updateExternalIds setting
+    private fun SeriesAndBookMetadata.withoutExternalIds() = copy(
+        seriesMetadata = seriesMetadata.copy(externalIds = emptyMap()),
+        bookMetadata = bookMetadata.mapValues { (_, book) -> book?.copy(externalIds = emptyMap()) },
     )
 
     // the characters, teams, locations and objects of the books can be switched off with the updateCredits setting

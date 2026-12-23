@@ -32,6 +32,7 @@ class MetadataMerger(
             characters = mergeTags(originalSeriesMetadata.characters, newSeriesMetadata.characters),
             teams = mergeTags(originalSeriesMetadata.teams, newSeriesMetadata.teams),
             locations = mergeTags(originalSeriesMetadata.locations, newSeriesMetadata.locations),
+            externalIds = newSeriesMetadata.externalIds + originalSeriesMetadata.externalIds,
         )
     }
 
@@ -63,6 +64,7 @@ class MetadataMerger(
                 characters = old.characters.ifEmpty { new.characters },
                 teams = old.teams.ifEmpty { new.teams },
                 locations = old.locations.ifEmpty { new.locations },
+                externalIds = new.externalIds + old.externalIds,
             )
         }
     }

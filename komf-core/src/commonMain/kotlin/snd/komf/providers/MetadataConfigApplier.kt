@@ -35,6 +35,7 @@ object MetadataConfigApplier {
                     characters = metadata.characters,
                     teams = metadata.teams,
                     locations = metadata.locations,
+                    externalIds = metadata.externalIds,
                 )
             )
         }
@@ -64,6 +65,7 @@ object MetadataConfigApplier {
                     characters = metadata.characters,
                     teams = metadata.teams,
                     locations = metadata.locations,
+                    externalIds = metadata.externalIds,
                 )
             )
         }

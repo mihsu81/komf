@@ -35,6 +35,9 @@ data class BookMetadata(
     val characters: Set<String> = emptySet(),
     val teams: Set<String> = emptySet(),
     val locations: Set<String> = emptySet(),
+
+    // id of the book at the provider, by provider name (for example COMIC_VINE)
+    val externalIds: Map<String, String> = emptyMap(),
 )
 
 @Serializable

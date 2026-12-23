@@ -75,6 +75,7 @@ class ComicVineMetadataMapper(
             publisher = volume.publisher?.name?.let { Publisher(it) },
             releaseDate = ReleaseDate(volume.startYear?.toIntOrNull(), null, null),
             links = listOf(WebLink("ComicVine", volume.siteDetailUrl)),
+            externalIds = mapOf(CoreProviders.COMIC_VINE.name to volume.id.toString()),
             // characters, teams, locations and objects of the series are collected from the issues, see MetadataUpdater
             thumbnail = cover
         )
@@ -117,6 +118,7 @@ class ComicVineMetadataMapper(
             concepts = issue.conceptCredits.orEmpty().map { it.name }.toSet(),
             objects = issue.objectCredits.orEmpty().map { it.name }.toSet(),
             links = listOf(WebLink("ComicVine", issue.siteDetailUrl)),
+            externalIds = mapOf(CoreProviders.COMIC_VINE.name to issue.id.toString()),
             storyArcs = storyArcs.map { arc ->
                 val index = arc.issues.indexOfFirst { it.id == issue.id }
                 require(index != -1) { "Story arc does not contain this issue arcs:${arc.issues.map { it.id }}; issue ${issue.id} " }

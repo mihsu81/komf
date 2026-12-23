@@ -35,6 +35,9 @@ data class SeriesMetadata(
     val characters: Collection<String> = emptyList(),
     val teams: Collection<String> = emptyList(),
     val locations: Collection<String> = emptyList(),
+
+    // id of the series at the provider, by provider name (for example COMIC_VINE)
+    val externalIds: Map<String, String> = emptyMap(),
 )
 
 @Serializable
